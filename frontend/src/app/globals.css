@@ -1,12 +1,46 @@
 @import "tailwindcss";
 
+/* Enable .dark class-based dark mode for Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --bg: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --border: #e2e8f0;
+  --border-subtle: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --sidebar-bg: #0f1117;
+  --sidebar-text: #94a3b8;
+  --sidebar-active: #ffffff;
+  --sidebar-border: #1e2130;
+}
+
+.dark {
+  --bg: #0d0d14;
+  --bg-card: #13131c;
+  --bg-subtle: #1a1a28;
+  --border: #2a2a3e;
+  --border-subtle: #1e1e2e;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --sidebar-bg: #090910;
+  --sidebar-text: #6b7280;
+  --sidebar-active: #e2e8f0;
+  --sidebar-border: #18182a;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg);
+  color: var(--text-primary);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* Chart tooltip override for dark mode */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  border-radius: 8px !important;
 }

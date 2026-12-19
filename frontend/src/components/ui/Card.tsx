@@ -1,11 +1,15 @@
 interface CardProps {
   children: React.ReactNode;
   className?: string;
+  style?: React.CSSProperties;
 }
 
-export function Card({ children, className = '' }: CardProps) {
+export function Card({ children, className = '', style }: CardProps) {
   return (
-    <div className={`bg-white border border-gray-200 rounded-lg ${className}`}>
+    <div
+      className={`rounded-xl border ${className}`}
+      style={{ background: 'var(--bg-card)', borderColor: 'var(--border)', ...style }}
+    >
       {children}
     </div>
   );
@@ -13,7 +17,7 @@ export function Card({ children, className = '' }: CardProps) {
 
 export function CardHeader({ children, className = '' }: CardProps) {
   return (
-    <div className={`px-5 py-4 border-b border-gray-100 ${className}`}>
+    <div className={`px-5 py-4 border-b ${className}`} style={{ borderColor: 'var(--border)' }}>
       {children}
     </div>
   );
