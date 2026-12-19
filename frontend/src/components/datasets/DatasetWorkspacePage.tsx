@@ -47,40 +47,40 @@ function AddCaseModal({ datasetId, onClose, onCreated }: { datasetId: string; on
   );
 }
 
-function CaseDetailModal({ tc, onClose }: { tc: TestCase; onClose: () => void }) {
+function CaseDetailModal({ tc }: { tc: TestCase }) {
   return (
     <div className="space-y-4 text-sm">
       <div>
-        <p className="text-xs font-semibold text-gray-500 uppercase mb-1">Case ID</p>
-        <code className="text-gray-800 font-mono">{tc.case_id}</code>
+        <p className="text-xs font-semibold uppercase mb-1" style={{ color: 'var(--text-muted)' }}>Case ID</p>
+        <code className="font-mono" style={{ color: 'var(--text-primary)' }}>{tc.case_id}</code>
       </div>
       <div>
-        <p className="text-xs font-semibold text-gray-500 uppercase mb-1">Input</p>
-        <div className="bg-gray-50 rounded-md p-3 font-mono text-gray-800 whitespace-pre-wrap">{tc.input}</div>
+        <p className="text-xs font-semibold uppercase mb-1" style={{ color: 'var(--text-muted)' }}>Input</p>
+        <div className="rounded-lg p-3 font-mono text-xs whitespace-pre-wrap" style={{ background: 'var(--bg-subtle)', color: 'var(--text-primary)' }}>{tc.input}</div>
       </div>
       {tc.expected_output && (
         <div>
-          <p className="text-xs font-semibold text-gray-500 uppercase mb-1">Expected output</p>
-          <div className="bg-green-50 rounded-md p-3 font-mono text-gray-800 whitespace-pre-wrap">{tc.expected_output}</div>
+          <p className="text-xs font-semibold uppercase mb-1" style={{ color: 'var(--text-muted)' }}>Expected output</p>
+          <div className="rounded-lg p-3 font-mono text-xs whitespace-pre-wrap" style={{ background: 'rgba(34,197,94,0.08)', color: 'var(--text-primary)', border: '1px solid rgba(34,197,94,0.2)' }}>{tc.expected_output}</div>
         </div>
       )}
       {tc.reference_context && (
         <div>
-          <p className="text-xs font-semibold text-gray-500 uppercase mb-1">Reference context</p>
-          <div className="bg-blue-50 rounded-md p-3 font-mono text-gray-800 whitespace-pre-wrap">{tc.reference_context}</div>
+          <p className="text-xs font-semibold uppercase mb-1" style={{ color: 'var(--text-muted)' }}>Reference context</p>
+          <div className="rounded-lg p-3 font-mono text-xs whitespace-pre-wrap" style={{ background: 'rgba(139,92,246,0.08)', color: 'var(--text-primary)', border: '1px solid rgba(139,92,246,0.2)' }}>{tc.reference_context}</div>
         </div>
       )}
       {tc.tags && tc.tags.length > 0 && (
         <div>
-          <p className="text-xs font-semibold text-gray-500 uppercase mb-1">Tags</p>
+          <p className="text-xs font-semibold uppercase mb-1" style={{ color: 'var(--text-muted)' }}>Tags</p>
           <div className="flex flex-wrap gap-1">
             {tc.tags.map((t) => (
-              <span key={t} className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded">{t}</span>
+              <span key={t} className="text-xs px-2 py-0.5 rounded" style={{ background: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}>{t}</span>
             ))}
           </div>
         </div>
       )}
-      <p className="text-xs text-gray-400">Updated {formatDate(tc.updated_at)}</p>
+      <p className="text-xs" style={{ color: 'var(--text-muted)' }}>Updated {formatDate(tc.updated_at)}</p>
     </div>
   );
 }
@@ -116,31 +116,27 @@ export function DatasetWorkspacePage({ projectId, datasetId }: { projectId: stri
   };
 
   if (isLoading) return <PageSpinner />;
-  if (!dataset) return <div className="p-8 text-gray-400">Dataset not found.</div>;
+  if (!dataset) return <div className="p-8" style={{ color: 'var(--text-muted)' }}>Dataset not found.</div>;
 
   const filtered = (cases ?? []).filter(
-    (tc) =>
-      search === '' ||
-      tc.case_id.toLowerCase().includes(search.toLowerCase()) ||
-      tc.input.toLowerCase().includes(search.toLowerCase())
+    (tc) => search === '' || tc.case_id.toLowerCase().includes(search.toLowerCase()) || tc.input.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
     <div className="p-8 max-w-5xl mx-auto">
-      {/* Breadcrumb */}
-      <div className="flex items-center gap-2 mb-1 text-sm text-gray-400">
-        <Link href="/projects" className="hover:text-gray-600">Projects</Link>
+      <div className="flex items-center gap-2 mb-1 text-sm" style={{ color: 'var(--text-muted)' }}>
+        <Link href="/projects" className="hover:underline">Projects</Link>
         <span>/</span>
-        <Link href={`/projects/${projectId}`} className="hover:text-gray-600">Project</Link>
+        <Link href={`/projects/${projectId}`} className="hover:underline">Project</Link>
         <span>/</span>
-        <span className="text-gray-700">{dataset.name}</span>
+        <span style={{ color: 'var(--text-secondary)' }}>{dataset.name}</span>
       </div>
 
       <div className="flex items-start justify-between mb-6 mt-2">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">{dataset.name}</h1>
-          {dataset.description && <p className="text-gray-500 mt-1 text-sm">{dataset.description}</p>}
-          <p className="text-sm text-gray-400 mt-1">{cases?.length ?? 0} test cases</p>
+          <h1 className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>{dataset.name}</h1>
+          {dataset.description && <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>{dataset.description}</p>}
+          <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>{cases?.length ?? 0} test cases</p>
         </div>
         <div className="flex items-center gap-2">
           <input ref={fileRef} type="file" accept=".csv,.json" className="hidden" onChange={handleUpload} />
@@ -153,24 +149,30 @@ export function DatasetWorkspacePage({ projectId, datasetId }: { projectId: stri
       </div>
 
       {uploadStatus && (
-        <div className={`mb-4 px-4 py-2.5 rounded-md text-sm ${uploadStatus.startsWith('✓') ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'}`}>
+        <div
+          className="mb-4 px-4 py-2.5 rounded-lg text-sm"
+          style={uploadStatus.startsWith('✓')
+            ? { background: 'rgba(34,197,94,0.1)', color: '#22c55e' }
+            : { background: 'rgba(239,68,68,0.1)', color: '#ef4444' }}
+        >
           {uploadStatus}
         </div>
       )}
 
       <Card>
-        <CardHeader className="flex items-center gap-3">
+        <CardHeader>
           <input
             type="text"
             placeholder="Search cases…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full px-3 py-1.5 text-sm border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-1.5 text-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500"
+            style={{ background: 'var(--bg-subtle)', border: '1px solid var(--border)', color: 'var(--text-primary)' }}
           />
         </CardHeader>
 
         {filtered.length === 0 ? (
-          <CardBody className="text-center py-12 text-gray-400 text-sm">
+          <CardBody className="text-center py-12 text-sm" style={{ color: 'var(--text-muted)' }}>
             {cases?.length === 0
               ? 'No test cases yet. Add cases manually or upload a CSV/JSON file.'
               : 'No cases match your search.'}
@@ -179,37 +181,35 @@ export function DatasetWorkspacePage({ projectId, datasetId }: { projectId: stri
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-100 text-xs text-gray-500 uppercase">
+                <tr className="border-b text-xs uppercase tracking-wide" style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}>
                   <th className="text-left px-5 py-3 font-medium">Case ID</th>
                   <th className="text-left px-5 py-3 font-medium">Input</th>
                   <th className="text-left px-5 py-3 font-medium">Expected output</th>
-                  <th className="text-left px-5 py-3 font-medium w-24"></th>
+                  <th className="px-5 py-3 w-24"></th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-50">
+              <tbody>
                 {filtered.map((tc) => (
-                  <tr key={tc.id} className="hover:bg-gray-50 transition-colors">
-                    <td className="px-5 py-3 font-mono text-xs text-gray-600 whitespace-nowrap">{tc.case_id}</td>
-                    <td className="px-5 py-3 text-gray-800 max-w-xs">
-                      <p className="truncate">{tc.input}</p>
+                  <tr
+                    key={tc.id}
+                    className="border-b last:border-0 transition-colors"
+                    style={{ borderColor: 'var(--border-subtle)' }}
+                    onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--bg-subtle)')}
+                    onMouseLeave={(e) => (e.currentTarget.style.background = '')}
+                  >
+                    <td className="px-5 py-3 font-mono text-xs whitespace-nowrap" style={{ color: 'var(--text-secondary)' }}>{tc.case_id}</td>
+                    <td className="px-5 py-3 max-w-xs">
+                      <p className="truncate text-xs" style={{ color: 'var(--text-primary)' }}>{tc.input}</p>
                     </td>
-                    <td className="px-5 py-3 text-gray-500 max-w-xs">
-                      <p className="truncate">{tc.expected_output ?? <span className="text-gray-300 italic">—</span>}</p>
+                    <td className="px-5 py-3 max-w-xs">
+                      {tc.expected_output
+                        ? <p className="truncate text-xs" style={{ color: 'var(--text-secondary)' }}>{tc.expected_output}</p>
+                        : <span className="text-xs italic" style={{ color: 'var(--text-muted)' }}>—</span>}
                     </td>
                     <td className="px-5 py-3">
-                      <div className="flex items-center gap-2">
-                        <button
-                          className="text-blue-500 hover:text-blue-700 text-xs"
-                          onClick={() => setSelectedCase(tc)}
-                        >
-                          View
-                        </button>
-                        <button
-                          className="text-red-400 hover:text-red-600 text-xs"
-                          onClick={() => handleDelete(tc)}
-                        >
-                          Delete
-                        </button>
+                      <div className="flex items-center gap-3">
+                        <button className="text-xs" style={{ color: '#8b5cf6' }} onClick={() => setSelectedCase(tc)}>View</button>
+                        <button className="text-xs" style={{ color: '#ef4444' }} onClick={() => handleDelete(tc)}>Delete</button>
                       </div>
                     </td>
                   </tr>
@@ -223,9 +223,8 @@ export function DatasetWorkspacePage({ projectId, datasetId }: { projectId: stri
       <Modal open={showAddModal} onClose={() => setShowAddModal(false)} title="Add Test Case" size="lg">
         <AddCaseModal datasetId={datasetId} onClose={() => setShowAddModal(false)} onCreated={() => mutate()} />
       </Modal>
-
       <Modal open={!!selectedCase} onClose={() => setSelectedCase(null)} title={`Test Case: ${selectedCase?.case_id}`} size="lg">
-        {selectedCase && <CaseDetailModal tc={selectedCase} onClose={() => setSelectedCase(null)} />}
+        {selectedCase && <CaseDetailModal tc={selectedCase} />}
       </Modal>
     </div>
   );

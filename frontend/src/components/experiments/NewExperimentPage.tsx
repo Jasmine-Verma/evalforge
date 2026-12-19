@@ -103,20 +103,20 @@ export function NewExperimentPage() {
   return (
     <div className="p-8 max-w-2xl mx-auto">
       <div className="mb-6">
-        <button onClick={() => router.back()} className="text-sm text-gray-500 hover:text-gray-700 flex items-center gap-1 mb-4">
+        <button onClick={() => router.back()} className="text-sm flex items-center gap-1 mb-4 transition-colors" style={{ color: 'var(--text-muted)' }}>
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
           Back
         </button>
-        <h1 className="text-2xl font-bold text-gray-900">New Experiment</h1>
-        <p className="text-gray-500 text-sm mt-1">Configure and run an evaluation against a dataset.</p>
+        <h1 className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>New Experiment</h1>
+        <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>Configure and run an evaluation against a dataset.</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         {/* Basic info */}
         <Card>
-          <CardHeader><p className="text-sm font-semibold text-gray-700">1. Basic info</p></CardHeader>
+          <CardHeader><p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>1. Basic info</p></CardHeader>
           <CardBody className="space-y-4">
             <Select
               label="Project *"
@@ -132,10 +132,10 @@ export function NewExperimentPage() {
 
         {/* Dataset & Prompt */}
         <Card>
-          <CardHeader><p className="text-sm font-semibold text-gray-700">2. Dataset & Prompt</p></CardHeader>
+          <CardHeader><p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>2. Dataset & Prompt</p></CardHeader>
           <CardBody className="space-y-4">
             {!projectId ? (
-              <p className="text-sm text-gray-400 italic">Select a project first.</p>
+              <p className="text-sm italic" style={{ color: 'var(--text-muted)' }}>Select a project first.</p>
             ) : (
               <>
                 <Select
@@ -159,7 +159,7 @@ export function NewExperimentPage() {
 
         {/* Model */}
         <Card>
-          <CardHeader><p className="text-sm font-semibold text-gray-700">3. Model & Provider</p></CardHeader>
+          <CardHeader><p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>3. Model & Provider</p></CardHeader>
           <CardBody className="space-y-4">
             <Select
               label="Provider *"
@@ -174,12 +174,12 @@ export function NewExperimentPage() {
               options={(PROVIDER_MODELS[provider] ?? []).map((m) => ({ value: m, label: m }))}
             />
             {provider === 'mock' && (
-              <div className="text-xs text-blue-600 bg-blue-50 rounded p-3">
+              <div className="text-xs rounded-lg p-3" style={{ background: 'rgba(139,92,246,0.1)', color: '#a78bfa' }}>
                 <strong>Mock provider</strong> — no API key needed. Choose <code>mock-correct</code> to simulate passing tests or <code>mock-failure</code> to test error handling.
               </div>
             )}
             {(provider === 'openai' || provider === 'anthropic') && (
-              <div className="text-xs text-amber-600 bg-amber-50 rounded p-3">
+              <div className="text-xs rounded-lg p-3" style={{ background: 'rgba(249,115,22,0.1)', color: '#fb923c' }}>
                 Real provider — requires <code>{provider.toUpperCase()}_API_KEY</code> in backend <code>.env</code>. Phase 3 feature.
               </div>
             )}
@@ -193,17 +193,18 @@ export function NewExperimentPage() {
         {/* Evaluators */}
         <Card>
           <CardHeader className="flex items-center justify-between">
-            <p className="text-sm font-semibold text-gray-700">4. Evaluators</p>
+            <p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>4. Evaluators</p>
             <Button type="button" size="sm" variant="secondary" onClick={addEvaluator}>+ Add</Button>
           </CardHeader>
           <CardBody className="space-y-4">
             {evaluators.map((ev, i) => (
-              <div key={i} className="border border-gray-200 rounded-lg p-4 space-y-3 relative">
+              <div key={i} className="rounded-lg p-4 space-y-3 relative border" style={{ borderColor: 'var(--border)', background: 'var(--bg-subtle)' }}>
                 {evaluators.length > 1 && (
                   <button
                     type="button"
                     onClick={() => removeEvaluator(i)}
-                    className="absolute top-3 right-3 text-gray-300 hover:text-red-500"
+                    className="absolute top-3 right-3 transition-colors"
+                    style={{ color: 'var(--text-muted)' }}
                   >
                     <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -217,12 +218,13 @@ export function NewExperimentPage() {
                   options={EVALUATOR_TYPES.map((t) => ({ value: t.value, label: `${t.label} — ${t.description}` }))}
                 />
                 <div>
-                  <label className="text-sm font-medium text-gray-700">Config (JSON)</label>
+                  <label className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>Config (JSON)</label>
                   <textarea
                     value={ev.config}
                     onChange={(e) => updateEvaluator(i, 'config', e.target.value)}
                     rows={3}
-                    className="w-full mt-1 px-3 py-2 text-xs border border-gray-300 rounded-md font-mono focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full mt-1 px-3 py-2 text-xs rounded-lg font-mono focus:outline-none focus:ring-2 focus:ring-violet-500"
+                    style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', color: 'var(--text-primary)' }}
                     placeholder={
                       ev.type === 'contains' ? '{"keywords": ["answer"], "require_all": true}' :
                       ev.type === 'regex' ? '{"pattern": "\\\\d+"}' :
@@ -230,7 +232,7 @@ export function NewExperimentPage() {
                       '{}'
                     }
                   />
-                  <p className="text-xs text-gray-400 mt-1">
+                  <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
                     {EVALUATOR_TYPES.find((t) => t.value === ev.type)?.description}
                   </p>
                 </div>
@@ -239,7 +241,7 @@ export function NewExperimentPage() {
           </CardBody>
         </Card>
 
-        {error && <div className="text-sm text-red-600 bg-red-50 px-4 py-3 rounded-md">{error}</div>}
+        {error && <div className="text-sm px-4 py-3 rounded-lg" style={{ background: 'rgba(239,68,68,0.1)', color: '#ef4444' }}>{error}</div>}
 
         <div className="flex gap-3">
           <Button type="submit" loading={loading}>
