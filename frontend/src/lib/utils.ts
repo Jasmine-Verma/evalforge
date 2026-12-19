@@ -31,6 +31,7 @@ export const RESULT_STATUS_STYLES: Record<ResultStatus, string> = {
 };
 
 export const PROVIDER_MODELS: Record<string, string[]> = {
+  ollama: ['llama3.2', 'llama3.1', 'mistral', 'gemma2', 'phi3', 'qwen2.5'],
   mock: [
     'mock-correct',
     'mock-incorrect',
