@@ -143,15 +143,22 @@ export function ExperimentResultsPage({ experimentId }: { experimentId: string }
             <h1 className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>{experiment.name}</h1>
             <p className="text-sm mt-1 font-mono" style={{ color: 'var(--text-muted)' }}>{experiment.provider} / {experiment.model}</p>
           </div>
-          <Badge className={`${STATUS_STYLES[experiment.status]} text-sm px-3 py-1`}>
-            {isActive(experiment.status) && (
-              <svg className="animate-spin h-3 w-3 mr-1.5 inline" fill="none" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-              </svg>
+          <div className="text-right">
+            <Badge className={`${STATUS_STYLES[experiment.status]} text-sm px-3 py-1`}>
+              {isActive(experiment.status) && (
+                <svg className="animate-spin h-3 w-3 mr-1.5 inline" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                </svg>
+              )}
+              {experiment.status.replace('_', ' ')}
+            </Badge>
+            {experiment.status === 'completed' && m && (
+              <p className="text-xs mt-1" style={{ color: m.average_score > 0 ? '#22c55e' : '#f97316' }}>
+                {m.average_score > 0 ? `${Math.round(m.average_score * 100)}% quality score` : 'pipeline OK · evaluator needs review'}
+              </p>
             )}
-            {experiment.status.replace('_', ' ')}
-          </Badge>
+          </div>
         </div>
       </div>
 
@@ -163,6 +170,32 @@ export function ExperimentResultsPage({ experimentId }: { experimentId: string }
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
           </svg>
           <p className="text-sm" style={{ color: '#a78bfa' }}>Experiment is running — this page will update automatically.</p>
+        </div>
+      )}
+
+      {/* Smart diagnostics — shown when completed but score is 0 or very low */}
+      {experiment.status === 'completed' && m && m.average_score === 0 && (
+        <div className="mb-6 rounded-xl border p-4 space-y-2" style={{ background: 'rgba(249,115,22,0.08)', borderColor: 'rgba(249,115,22,0.3)' }}>
+          <div className="flex items-center gap-2">
+            <svg className="h-4 w-4 shrink-0" style={{ color: '#f97316' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+            </svg>
+            <p className="text-sm font-semibold" style={{ color: '#f97316' }}>Pipeline ran fine — but the evaluator found no matches</p>
+          </div>
+          <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+            All {m.total_cases} cases ran successfully (the backend is working). The 0% score means the evaluator's criteria weren't met. Common reasons:
+          </p>
+          <ul className="text-sm space-y-1 ml-4" style={{ color: 'var(--text-secondary)' }}>
+            {experiment.evaluator_configs?.some((e) => e.type === 'contains') && (
+              <li>• <strong style={{ color: 'var(--text-primary)' }}>Contains evaluator:</strong> No keywords were configured, or the model's output didn't include them. Run again with specific keywords.</li>
+            )}
+            {experiment.evaluator_configs?.some((e) => e.type === 'exact_match') && (
+              <li>• <strong style={{ color: 'var(--text-primary)' }}>Exact match evaluator:</strong> The model's output must match the expected output word-for-word. The mock provider doesn't produce real answers.</li>
+            )}
+            {experiment.provider === 'mock' && (
+              <li>• <strong style={{ color: 'var(--text-primary)' }}>Mock provider:</strong> Mock doesn't generate real AI answers — it just simulates the pipeline. Switch to Ollama or another real model to get actual responses.</li>
+            )}
+          </ul>
         </div>
       )}
 
